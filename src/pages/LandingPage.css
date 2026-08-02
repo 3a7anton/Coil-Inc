@@ -1,0 +1,148 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  padding: 0 20px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, #1b1035, #2a1259, #0f2f4d, #1b1035);
+  background-size: 400% 400%;
+  animation: hero-gradient-shift 24s ease-in-out infinite;
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.hero-blob-1 {
+  width: 46vmax;
+  height: 46vmax;
+  top: -14vmax;
+  left: -12vmax;
+  background: radial-gradient(circle at 30% 30%, #ff5f6d, transparent 70%);
+  animation: hero-drift-1 18s ease-in-out infinite;
+}
+
+.hero-blob-2 {
+  width: 38vmax;
+  height: 38vmax;
+  bottom: -12vmax;
+  right: -10vmax;
+  background: radial-gradient(circle at 70% 70%, #37d5d6, transparent 70%);
+  animation: hero-drift-2 22s ease-in-out infinite;
+}
+
+.hero-blob-3 {
+  width: 30vmax;
+  height: 30vmax;
+  top: 25%;
+  left: 55%;
+  background: radial-gradient(circle at 50% 50%, #7b5cff, transparent 70%);
+  animation: hero-drift-3 26s ease-in-out infinite;
+}
+
+.hero-particle {
+  position: absolute;
+  bottom: -10%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  opacity: 0;
+  animation: hero-float linear infinite;
+}
+
+@keyframes hero-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes hero-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vmax, 4vmax, 0) scale(1.15);
+  }
+}
+
+@keyframes hero-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-7vmax, -5vmax, 0) scale(0.9);
+  }
+}
+
+@keyframes hero-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  33% {
+    transform: translate3d(-5vmax, 4vmax, 0) scale(1.2);
+  }
+  66% {
+    transform: translate3d(4vmax, -3vmax, 0) scale(1);
+  }
+}
+
+@keyframes hero-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(4vw, -110vh, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-background,
+  .hero-blob,
+  .hero-particle {
+    animation: none;
+  }
+
+  .hero-particle {
+    opacity: 0.4;
+  }
+}
